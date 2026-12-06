@@ -16,7 +16,14 @@ export default class HaydatoClient extends ExternalClient {
     if (!/^\d{11}$/.test(ruc) || !apiKey.trim()) throw new Error('Se requiere un RUC válido y una clave del servidor.')
     const response = await this.http.get<{ success?: boolean; data?: RucData }>(
       `/api/ruc/${ruc}`,
-      { headers: { 'x-api-key': apiKey.trim(), Accept: 'application/json' }, metric: 'haydato-ruc' }
+      {
+        headers: {
+          'x-api-key': apiKey.trim(),
+          Accept: 'application/json',
+          'User-Agent': 'Haydato-VTEX-IO/0.1 (+https://github.com/haydato/haydato-vtex-io)',
+        },
+        metric: 'haydato-ruc',
+      }
     )
     const result = response?.data
     if (response?.success !== true || result?.ruc !== ruc ||

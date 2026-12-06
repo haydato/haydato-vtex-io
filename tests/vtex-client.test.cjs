@@ -23,6 +23,7 @@ test('sends a server key and returns the matching RUC', async () => {
     http: { get: async (url, options) => {
       assert.equal(url, '/api/ruc/20000000000');
       assert.equal(options.headers['x-api-key'], 'mock-key');
+      assert.match(options.headers['User-Agent'], /^Haydato-VTEX-IO\//);
       return { success: true, data };
     } },
   });
