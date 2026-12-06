@@ -1,0 +1,16 @@
+{
+  "name": "@haydato/vtex-io",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "main": "dist/haydato.js",
+  "types": "dist/haydato.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test tests/vtex-client.test.cjs"
+  },
+  "devDependencies": {
+    "@vtex/api": "7.6.4",
+    "typescript": "5.9.3"
+  }
+}
