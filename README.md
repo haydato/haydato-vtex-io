@@ -22,3 +22,25 @@ Para probarlo en un workspace de desarrollo, enlaza tu aplicación existente con
 [Guía oficial de clientes VTEX IO](https://developers.vtex.com/docs/guides/vtex-io-documentation-how-to-create-and-use-clients) · [Políticas de acceso externo](https://developers.vtex.com/docs/guides/accessing-external-resources-within-a-vtex-io-app)
 
 Para validar el cliente de forma aislada, ejecuta `npm ci --ignore-scripts`, `npm run build` y `npm test`. En npm 12, la instalación también requiere `--allow-git=all` por una dependencia de Git que usa el SDK de VTEX.
+
+## Guía para desarrolladores
+
+### Requisitos
+
+Aplicación VTEX IO de servicio con builder Node, SDK @vtex/api y workspace de desarrollo para validar la integración.
+
+### Flujo de consulta
+
+El paquete contiene un cliente de servidor para una app existente. Usa ExternalClient, valida el RUC ingresado y el devuelto, y exige razón social, estado y condición en la respuesta.
+
+Todos los conectores consultan `GET https://haydato.com/api/ruc/{ruc}` desde el servidor. Mantén la clave fuera del repositorio y usa un RUC autorizado. Consulta los parámetros y la respuesta en la [referencia de RUC](https://haydato.com/documentacion#endpoint-ruc).
+
+### Diagnóstico
+
+Revisa la política de salida, el registro del cliente y la clave. Registra fallos sin incluir la clave ni el contenido completo de la respuesta.
+
+### Verificación
+
+Ejecuta npm run build y npm test después de instalar las dependencias. Para validar en VTEX, enlaza tu aplicación con vtex link en un workspace de desarrollo y prueba desde un controlador autorizado.
+
+[Guía en Haydato](https://haydato.com/documentacion#vtex-io)
