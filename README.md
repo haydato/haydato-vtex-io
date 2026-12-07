@@ -1,5 +1,8 @@
+<img src="assets/haydato-icon.svg" width="64" height="64" alt="Logo de Haydato">
+
 # VTEX IO
 
+Consulta los datos fiscales de RUC desde el servidor de una aplicación VTEX IO. El cliente TypeScript usa el SDK de VTEX, consulta Haydato con una clave del servidor y devuelve el RUC, la razón social, el estado y la condición.
 Usa este cliente desde una aplicación de servicio con builder `node`. Copia `node/clients/haydato.ts` y registra `HaydatoClient` con `this.getOrSet('haydato', HaydatoClient)` en el registro de clientes del servicio.
 
 Agrega la política de acceso al `manifest.json` de tu aplicación.
